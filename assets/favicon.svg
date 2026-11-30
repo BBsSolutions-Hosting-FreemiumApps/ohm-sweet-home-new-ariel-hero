@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ohm Sweet Home">
+  <defs>
+    <linearGradient id="fg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5D1837"/>
+      <stop offset="50%" stop-color="#B49D6B"/>
+      <stop offset="100%" stop-color="#5D1837"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#F7F5F0"/>
+  <g fill="none" stroke="url(#fg)">
+    <ellipse cx="32" cy="36" rx="24" ry="10" stroke-width="4.5"/>
+    <ellipse cx="32" cy="36" rx="16" ry="6.5" stroke-width="4"/>
+    <ellipse cx="32" cy="36" rx="8"  ry="3.4" stroke-width="3.5"/>
+  </g>
+</svg>

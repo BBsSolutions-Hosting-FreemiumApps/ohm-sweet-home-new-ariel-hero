@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1750 580" role="img" aria-label="Ohm Sweet Home">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;display=swap');
+    text { font-family: 'Playfair Display', 'Didot', 'Bodoni MT', 'Times New Roman', serif; font-weight: 600; }
+  </style>
+  <defs>
+    <linearGradient id="ripple-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5D1837"/>
+      <stop offset="50%" stop-color="#B49D6B"/>
+      <stop offset="100%" stop-color="#5D1837"/>
+    </linearGradient>
+  </defs>
+  <g font-size="215" letter-spacing="1">
+    <text x="40"   y="218" textLength="500" lengthAdjust="spacingAndGlyphs" fill="#5D1837">Ohm</text>
+    <text x="580"  y="218" textLength="560" lengthAdjust="spacingAndGlyphs" fill="#B49D6B">Sweet</text>
+    <text x="1180" y="218" textLength="530" lengthAdjust="spacingAndGlyphs" fill="#5D1837">Home</text>
+  </g>
+  <g fill="none" stroke="url(#ripple-grad)">
+    <ellipse cx="875" cy="440" rx="440" ry="86" stroke-width="14"/>
+    <ellipse cx="875" cy="440" rx="325" ry="63" stroke-width="12"/>
+    <ellipse cx="875" cy="440" rx="212" ry="41" stroke-width="10"/>
+  </g>
+</svg>
