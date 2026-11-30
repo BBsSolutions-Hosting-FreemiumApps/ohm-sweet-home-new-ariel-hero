@@ -2,6 +2,8 @@
    Ohm Sweet Home — main.js
    Nav (mobiel), scrollspy, header-schaduw, reveal-animaties,
    zacht ripple-effect op knoppen, formulieren.
+   Multi-page: de scrollspy volgt alleen interne hash-links (#section);
+   paginalinks ('/', '/team-experiences/', ...) slaat hij over.
    ========================================================================== */
 (function () {
   'use strict';
@@ -42,9 +44,14 @@
   });
 
   /* ---------- Scrollspy: actieve link in navigatie ---------- */
+  /* Multi-page: alleen interne hash-links (#...) verwijzen naar secties op de
+     eigen pagina; paginalinks houden hun actieve-status uit de HTML. */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
   var sections = navLinks
-    .map(function (link) { return document.querySelector(link.getAttribute('href')); })
+    .map(function (link) {
+      var href = link.getAttribute('href') || '';
+      return (href.charAt(0) === '#' && href.length > 1) ? document.querySelector(href) : null;
+    })
     .filter(Boolean);
 
   if ('IntersectionObserver' in window && sections.length) {
@@ -53,7 +60,10 @@
         if (!entry.isIntersecting) return;
         var id = '#' + entry.target.id;
         navLinks.forEach(function (link) {
-          link.classList.toggle('active', link.getAttribute('href') === id);
+          var linkHref = link.getAttribute('href') || '';
+          if (linkHref.charAt(0) === '#' && linkHref.length > 1) {
+            link.classList.toggle('active', linkHref === id);
+          }
         });
       });
     }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });

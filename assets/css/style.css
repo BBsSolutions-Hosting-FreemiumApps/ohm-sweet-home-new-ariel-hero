@@ -927,3 +927,141 @@ ul { margin: 0; padding: 0; list-style: none; }
   .footer-inner { flex-direction: column; text-align: center; }
   .footer-links { justify-content: center; }
 }
+
+/* ==========================================================================
+   MULTI-PAGE AANVULLINGEN — herstructurering november 2026
+   Homepage-hero (gouden druppel + logo), keuzekaarten, About Us,
+   foto-placeholders en subpagina's (Events, Private Sessions).
+   ========================================================================== */
+
+/* --- Hero banner (homepage): druppel in de gouden zee + gecentreerd logo --- */
+.hero-banner { position: relative; padding-top: var(--header-h); }
+.hero-banner-media img {
+  width: 100%;
+  height: clamp(340px, 64vh, 660px);
+  object-fit: cover;
+  object-position: center;
+}
+.hero-banner-logo {
+  position: absolute;
+  top: calc(var(--header-h) + 24px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  padding: 12px 24px;
+  background: rgba(247, 245, 240, 0.85);
+  border: 1px solid rgba(180, 157, 107, 0.45);
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 10px 30px rgba(93, 24, 55, 0.18);
+}
+.hero-banner-logo img { height: clamp(44px, 7vw, 80px); width: auto; }
+
+/* --- Intro homepage: titel, scheidingslijn, tekst --- */
+.home-intro { padding: 72px 0 8px; text-align: center; }
+.home-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.1rem, 4.8vw, 3.3rem);
+  font-weight: 600;
+  color: var(--bordeaux);
+  margin: 0 0 6px;
+}
+.divider-line { display: flex; justify-content: center; margin: 26px 0 38px; }
+.divider-line span {
+  display: block;
+  width: min(440px, 72%);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--champagne) 20%, var(--champagne) 80%, transparent);
+  border-radius: 2px;
+}
+.intro-text { max-width: 780px; margin: 0 auto; text-align: left; }
+.intro-text p { font-size: 1.05rem; line-height: 1.75; }
+.intro-text p:last-child { margin-bottom: 0; }
+
+/* --- Drie keuzekaarten: Team Experiences / Events / Private Sessions --- */
+.home-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 56px auto 0;
+  max-width: 1080px;
+}
+.action-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 36px 28px 30px;
+  text-align: center;
+}
+.action-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  color: var(--bordeaux);
+  margin: 0 0 12px;
+}
+.action-card p { font-size: 0.95rem; color: rgba(52, 52, 52, 0.75); margin-bottom: 24px; }
+.action-card .btn { width: 100%; }
+
+/* --- About Us: namen boven de foto + brede foto's --- */
+.about-names {
+  text-align: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  color: var(--bordeaux);
+  letter-spacing: 0.05em;
+  margin: -12px 0 34px;
+}
+.about-wide { margin: 0 0 28px; }
+
+/* --- Nette foto-placeholders (nog te vervangen foto's) --- */
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 32px 24px;
+  border: 2px dashed var(--champagne);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(247, 245, 240, 0.9), rgba(224, 214, 193, 0.5));
+  color: var(--champagne);
+  text-align: center;
+}
+.photo-placeholder svg { width: 44px; height: 44px; }
+.photo-placeholder strong { font-family: 'Playfair Display', Georgia, serif; font-size: 1.05rem; font-weight: 600; color: var(--bordeaux); }
+.photo-placeholder span { font-size: 0.88rem; color: var(--sage); }
+.photo-placeholder--wide { aspect-ratio: 16 / 7; }
+.photo-placeholder--tall { aspect-ratio: 16 / 8; }
+
+/* --- Proza-blokken (benefits, events, private sessions) --- */
+.prose { max-width: 780px; margin: 0 auto; }
+.prose p { line-height: 1.8; }
+.prose .note { font-size: 0.92rem; font-style: italic; color: rgba(52, 52, 52, 0.65); }
+
+/* --- Subpagina's (Events, Private Sessions) --- */
+.page-hero { padding-top: var(--header-h); }
+.page-hero .container { padding-top: 36px; }
+.page-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2rem, 4.4vw, 3rem);
+  font-weight: 600;
+  color: var(--bordeaux);
+  margin: 0 0 28px;
+  text-align: center;
+}
+.anchor-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; }
+.section--alt { background: var(--warm-white); }
+
+/* --- Responsive aanvullingen --- */
+@media (max-width: 900px) {
+  .home-actions { grid-template-columns: 1fr; max-width: 460px; }
+  .photo-placeholder--wide { aspect-ratio: 16 / 9; }
+  .photo-placeholder--tall { aspect-ratio: 16 / 10; }
+  .hero-banner-logo img { height: 46px; }
+}
+@media (max-width: 520px) {
+  .anchor-buttons .btn { width: 100%; }
+  .home-intro { padding: 56px 0 8px; }
+}
