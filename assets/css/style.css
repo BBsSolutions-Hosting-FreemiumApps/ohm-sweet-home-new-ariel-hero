@@ -340,29 +340,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .hero-media:hover .hero-figure img { transform: scale(1.045); }
 
-.hero-badge {
-  position: absolute;
-  left: -26px;
-  bottom: 34px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 12px 18px;
-  box-shadow: var(--shadow-card);
-}
-.badge-icon { width: 40px; height: 40px; flex: none; }
-.hero-badge strong {
-  display: block;
-  font-family: var(--font-head);
-  font-size: 1.02rem;
-  color: var(--bordeaux);
-  line-height: 1.2;
-}
-.hero-badge span { font-size: 0.78rem; color: var(--sage); letter-spacing: 0.05em; }
 
 /* ---------- Core benefits ---------- */
 .benefits {
@@ -413,11 +390,78 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-size: 1.06rem;
   margin-bottom: 8px;
 }
-.benefit-card p {
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: rgba(52, 52, 52, 0.75);
+.benefit-card { cursor: pointer; }
+.benefit-card:focus-visible { outline: 2px solid var(--bordeaux); outline-offset: 3px; }
+
+.benefit-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-top: 10px;
+  border: 1px solid var(--champagne);
+  border-radius: 50%;
+  color: var(--bordeaux);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: background .3s ease, color .3s ease;
+}
+.benefit-card:hover .benefit-hint,
+.benefit-card:focus-visible .benefit-hint { background: var(--bordeaux); color: var(--champagne-light); }
+
+/* ---------- Benefit-popup (modal) ---------- */
+.modal { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.modal[hidden] { display: none; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(45, 16, 30, 0.55); backdrop-filter: blur(3px); }
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: var(--warm-white);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--bordeaux);
+  border-radius: var(--radius);
+  padding: 42px 32px 34px;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  animation: modalIn .32s ease;
+}
+.modal-card h3 {
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  color: var(--bordeaux);
+  margin: 0 0 12px;
+}
+.modal-card p {
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--anthracite);
   margin: 0;
+}
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: transparent;
+  border-radius: 50%;
+  color: var(--sage);
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease;
+}
+.modal-close:hover,
+.modal-close:focus-visible { background: var(--bordeaux); color: var(--champagne-light); }
+.modal-close svg { width: 18px; height: 18px; }
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: none; }
 }
 
 /* ---------- About ---------- */
@@ -504,13 +548,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 .exp-figure-main {
   margin: 0;
   width: calc(100% - 120px);
-  max-height: 560px;
+  aspect-ratio: 1206 / 1471;
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow-soft);
   border: 6px solid var(--warm-white);
 }
-.exp-figure-main img { width: 100%; height: 100%; max-height: 560px; object-fit: cover; object-position: center 30%; }
+/* Volledige teamfoto in beeld: plafond én vloer met de liggende mensen (1206x1471) */
+.exp-figure-main img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .exp-figure-small {
   position: absolute;
   right: 0;
@@ -877,14 +922,12 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-grid { grid-template-columns: 1fr; gap: 48px; }
   .hero-copy .lead { max-width: none; }
   .hero-figure { aspect-ratio: 4 / 3.4; }
-  .hero-badge { left: 12px; bottom: 16px; }
   .hero-ripples { width: 420px; right: -180px; opacity: .4; }
 
   .benefits-grid { grid-template-columns: repeat(2, 1fr); }
 
   .exp-media { padding-right: 0; }
-  .exp-figure-main { width: 100%; max-height: 420px; }
-  .exp-figure-main img { max-height: 420px; }
+  .exp-figure-main { width: 100%; }
   .exp-figure-small {
     position: relative;
     width: 70%;

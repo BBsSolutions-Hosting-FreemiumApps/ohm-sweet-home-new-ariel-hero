@@ -137,4 +137,50 @@
       }
     });
   });
+
+  /* ---------- Benefit-popup (Team Experiences) ---------- */
+  /* De vijf benefit-blokken tonen alleen icoon + titel; bij klik (of Enter/Space)
+     opent een modal met de uitleg. Sluiten via kruis, backdrop of Escape. */
+  var benefitModal = document.getElementById('benefitModal');
+  if (benefitModal) {
+    var bModalTitle = document.getElementById('benefitModalTitle');
+    var bModalText = document.getElementById('benefitModalText');
+    var bLastCard = null;
+
+    function openBenefitModal(card) {
+      var title = card.querySelector('h3');
+      var text = card.querySelector('.benefit-text');
+      if (title) bModalTitle.textContent = title.textContent;
+      if (text) bModalText.textContent = text.textContent;
+      bLastCard = card;
+      benefitModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      var closeBtn = benefitModal.querySelector('.modal-close');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeBenefitModal() {
+      benefitModal.hidden = true;
+      document.body.style.overflow = '';
+      if (bLastCard && document.contains(bLastCard)) bLastCard.focus();
+    }
+
+    document.querySelectorAll('.benefit-card').forEach(function (card) {
+      card.addEventListener('click', function () { openBenefitModal(card); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openBenefitModal(card);
+        }
+      });
+    });
+
+    benefitModal.addEventListener('click', function (e) {
+      if (e.target.closest('[data-benefit-close]')) closeBenefitModal();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !benefitModal.hidden) closeBenefitModal();
+    });
+  }
 })();
