@@ -141,7 +141,7 @@
   });
 
   /* ---------- Benefits: selectiekaarten + uitleg-popup (Team Experiences) ---------- */
-  /* De vijf kaarten werken als toggles (lege cirkel → gouden vinkje, aria-pressed).
+  /* De vijf kaarten werken als toggles (gouden vinkje verschijnt pas bij selectie, aria-pressed).
      De teller-badge naast de sectietitel selecteert/deselecteert de hele sectie.
      De kleine i-knop per kaart opent de uitleg-popup. */
   var benefitCards = Array.prototype.slice.call(document.querySelectorAll('.benefit-card'));
@@ -173,7 +173,7 @@
   function openBenefitModal(card) {
     var title = card.querySelector('h3');
     var text = card.querySelector('.benefit-text');
-    if (title && bModalTitle) bModalTitle.textContent = title.textContent;
+    if (title && bModalTitle) bModalTitle.textContent = title.innerText;
     if (text && bModalText) bModalText.textContent = text.textContent;
     bLastFocus = card;
     if (benefitModal) benefitModal.hidden = false;

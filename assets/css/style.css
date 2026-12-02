@@ -424,7 +424,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   font-size: 1.06rem;
   margin-bottom: 8px;
 }
-/* Selectiecirkel rechtsboven: leeg (niet geselecteerd) → gevuld goud met vinkje (geselecteerd) */
+/* Selectievinkje rechtsboven: onzichtbaar op niet-geselecteerde kaarten (zoals voorheen);
+   pas bij selectie verschijnt de gevulde gouden cirkel met vinkje (check-pop) */
 .benefit-check {
   position: absolute;
   top: 14px;
@@ -434,24 +435,24 @@ ul { margin: 0; padding: 0; list-style: none; }
   justify-content: center;
   width: 26px;
   height: 26px;
-  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: var(--champagne);
+  border: 1.5px solid var(--champagne);
   border-radius: 50%;
-  transition: background-color .25s ease, border-color .25s ease;
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+  transition: opacity .18s ease, transform .25s cubic-bezier(.34, 1.56, .64, 1);
 }
 .benefit-check svg {
   width: 13px;
   height: 13px;
   color: var(--bordeaux);
-  opacity: 0;
-  transform: scale(0.4);
-  transition: opacity .18s ease, transform .25s cubic-bezier(.34, 1.56, .64, 1);
 }
 .benefit-card.is-selected .benefit-check {
-  background: var(--champagne);
-  border-color: var(--champagne);
+  opacity: 1;
+  transform: scale(1);
   animation: check-pop .3s cubic-bezier(.34, 1.56, .64, 1);
 }
-.benefit-card.is-selected .benefit-check svg { opacity: 1; transform: scale(1); }
 @keyframes check-pop {
   0% { transform: scale(0.7); }
   60% { transform: scale(1.15); }
