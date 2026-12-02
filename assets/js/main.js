@@ -40,7 +40,7 @@
     if (e.key === 'Escape') setMenu(false);
   });
   window.addEventListener('resize', function () {
-    if (window.innerWidth > 860) setMenu(false);
+    if (window.innerWidth > 1024) setMenu(false);
   });
 
   /* ---------- Scrollspy: actieve link in navigatie ---------- */
@@ -63,6 +63,8 @@
           var linkHref = link.getAttribute('href') || '';
           if (linkHref.charAt(0) === '#' && linkHref.length > 1) {
             link.classList.toggle('active', linkHref === id);
+            if (linkHref === id) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
           }
         });
       });

@@ -22,7 +22,7 @@
   --shadow-card: 0 10px 30px -12px rgba(52, 52, 52, 0.14);
   --radius: 12px;
   --radius-sm: 8px;
-  --header-h: 84px;
+  --header-h: 64px;
   --font-head: 'Playfair Display', 'Didot', 'Bodoni MT', Georgia, serif;
   --font-body: 'Montserrat', 'Segoe UI', Arial, sans-serif;
 }
@@ -159,78 +159,101 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Header / navigatie ---------- */
 .site-header {
-  position: fixed;
-  inset: 0 0 auto 0;
-  z-index: 100;
+  position: sticky;
+  top: 0;
+  z-index: 50;
   height: var(--header-h);
   display: flex;
   align-items: center;
-  background: rgba(247, 245, 240, 0.82);
+  background: rgba(71, 18, 42, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   transition: border-color .3s ease, box-shadow .3s ease, background .3s ease;
 }
 .site-header.scrolled {
-  background: rgba(247, 245, 240, 0.95);
-  border-bottom-color: var(--line);
-  box-shadow: 0 8px 30px -18px rgba(93, 24, 55, 0.35);
+  background: rgba(71, 18, 42, 0.95);
+  border-bottom-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.5);
 }
 
 .nav {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
+  height: 100%;
 }
 
 .brand { display: inline-flex; align-items: center; }
+/* Donkere header: wit logo op een strakke witte chip (JPG heeft geen transparantie), zelfde patroon als de footer */
+.site-header .brand {
+  background: var(--white);
+  padding: 5px 14px;
+  border-radius: var(--radius-sm);
+}
 .brand-logo {
   display: block;
-  height: 52px;
+  height: 40px;
   width: auto;
   object-fit: contain;
 }
-/* Header staat op warm wit: multiply laat de witte JPG-achtergrond exact in de achtergrond opgaan */
-.site-header .brand-logo { mix-blend-mode: multiply; }
 
-.nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 34px;
-}
+.nav-menu { grid-column: 2; justify-self: center; }
 
+/* Gecentreerde navigatie-pill: lichte achtergrond, dunne rand */
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 2px;
+  padding: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
 }
 
 .nav-link {
-  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
   font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: var(--anthracite);
-  padding: 6px 2px;
+  color: rgba(247, 245, 240, 0.85);
+  white-space: nowrap;
+  transition: color .25s ease, background .25s ease;
 }
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0; bottom: 0;
-  width: 100%; height: 2px;
-  background: linear-gradient(90deg, var(--bordeaux), var(--champagne));
-  border-radius: 2px;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform .3s ease;
+.nav-link:hover { color: var(--champagne-light); background: rgba(255, 255, 255, 0.07); }
+.nav-link:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; }
+.nav-link.active {
+  color: var(--champagne-light);
+  background: rgba(180, 157, 107, 0.22);
 }
-.nav-link:hover { color: var(--bordeaux); }
-.nav-link:hover::after,
-.nav-link.active::after { transform: scaleX(1); }
-.nav-link.active { color: var(--bordeaux); font-weight: 600; }
 
-.nav-cta { white-space: nowrap; padding: 12px 22px; }
+/* Subtiele verticale divider tussen navigatie en actieknop */
+.nav-divider {
+  grid-column: 3;
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.nav-cta {
+  grid-column: 4;
+  white-space: nowrap;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--champagne);
+  color: var(--bordeaux-dark);
+}
+.nav-cta:hover {
+  background: var(--champagne-light);
+  color: var(--bordeaux-dark);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.45);
+}
+.nav-cta:focus-visible { outline: 2px solid var(--champagne-light); outline-offset: 2px; }
+.nav-cta--panel { display: none; }
 
 .nav-toggle {
   display: none;
@@ -240,7 +263,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   width: 44px; height: 44px;
   padding: 10px;
   background: transparent;
-  border: 1.5px solid var(--line);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
   border-radius: var(--radius-sm);
   cursor: pointer;
 }
@@ -248,7 +271,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   display: block;
   height: 2px;
   width: 100%;
-  background: var(--bordeaux);
+  background: rgba(247, 245, 240, 0.92);
   border-radius: 2px;
   transition: transform .3s ease, opacity .3s ease;
 }
@@ -259,7 +282,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  padding: calc(var(--header-h) + 64px) 0 90px;
+  padding: 64px 0 90px;
   background:
     radial-gradient(900px 480px at 88% 8%, rgba(180, 157, 107, 0.14), transparent 60%),
     radial-gradient(700px 420px at -10% 90%, rgba(93, 24, 55, 0.06), transparent 60%),
@@ -978,22 +1001,18 @@ ul { margin: 0; padding: 0; list-style: none; }
   .exp-figure-small { width: 250px; }
 }
 
-@media (max-width: 860px) {
-  :root { --header-h: 72px; }
-  .section { padding: 72px 0; }
-
-  .nav-toggle { display: flex; }
+@media (max-width: 1024px) {
+  .nav { grid-template-columns: auto 1fr auto; gap: 16px; }
+  .nav-toggle { display: flex; grid-column: 3; }
   .nav-menu {
     position: absolute;
-    top: var(--header-h);
+    top: 100%;
     left: 0; right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    background: rgba(247, 245, 240, 0.98);
+    background: rgba(71, 18, 42, 0.98);
     backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 24px 40px -24px rgba(93, 24, 55, 0.4);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.55);
     padding: 12px 24px 22px;
     transform: translateY(-12px);
     opacity: 0;
@@ -1001,14 +1020,36 @@ ul { margin: 0; padding: 0; list-style: none; }
     transition: opacity .3s ease, transform .3s ease, visibility .3s;
   }
   .nav-menu.open { transform: translateY(0); opacity: 1; visibility: visible; }
-  .nav-links { flex-direction: column; align-items: stretch; gap: 0; }
-  .nav-link { display: block; padding: 14px 4px; border-bottom: 1px solid var(--line); font-size: 1rem; }
-  .nav-link::after { display: none; }
-  .nav-cta { margin-top: 16px; justify-content: center; }
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+  .nav-link {
+    display: block;
+    padding: 13px 16px;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+  .nav-divider, .nav-cta { display: none; }
+  .nav-cta--panel {
+    display: inline-flex;
+    width: 100%;
+    margin-top: 14px;
+    justify-content: center;
+  }
+  .site-header .brand { padding: 4px 10px; }
+  .brand-logo { height: 36px; }
+}
 
-  .brand-logo { height: 44px; }
+@media (max-width: 860px) {
+  .section { padding: 72px 0; }
 
-  .hero { padding-top: calc(var(--header-h) + 40px); }
+  .hero { padding-top: 48px; }
   .hero-grid { grid-template-columns: 1fr; gap: 48px; }
   .hero-copy .lead { max-width: none; }
   .hero-figure { aspect-ratio: 4 / 3.4; }
@@ -1068,7 +1109,7 @@ ul { margin: 0; padding: 0; list-style: none; }
    ========================================================================== */
 
 /* --- Hero banner (homepage): druppel in de gouden zee + gecentreerd logo --- */
-.hero-banner { position: relative; padding-top: var(--header-h); }
+.hero-banner { position: relative; }
 .hero-banner-media img {
   width: 100%;
   height: clamp(340px, 64vh, 660px);
@@ -1077,7 +1118,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .hero-banner-logo {
   position: absolute;
-  top: calc(var(--header-h) + 24px);
+  top: 24px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 2;
@@ -1174,7 +1215,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .prose .note { font-size: 0.92rem; font-style: italic; color: rgba(52, 52, 52, 0.65); }
 
 /* --- Subpagina's (Events, Private Sessions) --- */
-.page-hero { padding-top: var(--header-h); }
+.page-hero { position: relative; }
 .page-hero .container { padding-top: 36px; }
 .page-title {
   font-family: 'Playfair Display', Georgia, serif;
