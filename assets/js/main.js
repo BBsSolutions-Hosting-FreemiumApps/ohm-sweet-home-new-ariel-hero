@@ -200,3 +200,112 @@
   }
 
 })();
+
+/* ---------- Lightbox: foto's groter bekijken en delen ---------- */
+/* Alle foto's op de site openen in een lightbox, behalve de logo's en
+   de hero op de homepage. Deelknop deelt de foto-URL (navigator.share,
+   anders klembord). Decoratieve foto's (aria-hidden) blijven muisklikbaar
+   maar krijgen geen tabstop. */
+(function () {
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('img')).filter(function (img) {
+    if (img.classList.contains('brand-logo')) return false;
+    /* Homepage-hero overslaan */
+    if (img.closest('.hero-banner-media')) return false;
+    return true;
+  });
+  if (imgs.length === 0) return;
+
+  var box = document.createElement('div');
+  box.className = 'lightbox';
+  box.hidden = true;
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Photo viewer');
+  box.innerHTML =
+    '<div class="lightbox-backdrop" data-lightbox-close></div>' +
+    '<figure class="lightbox-card">' +
+      '<img class="lightbox-img" alt="">' +
+      '<figcaption class="lightbox-caption"></figcaption>' +
+      '<div class="lightbox-actions">' +
+        '<button type="button" class="lightbox-share" aria-label="Share this photo">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share' +
+        '</button>' +
+        '<span class="lightbox-hint" role="status">Link copied</span>' +
+      '</div>' +
+    '</figure>' +
+    '<button type="button" class="lightbox-close" data-lightbox-close aria-label="Close photo viewer">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+    '</button>';
+  document.body.appendChild(box);
+
+  var lbImg = box.querySelector('.lightbox-img');
+  var lbCaption = box.querySelector('.lightbox-caption');
+  var shareBtn = box.querySelector('.lightbox-share');
+  var hint = box.querySelector('.lightbox-hint');
+  var closeBtn = box.querySelector('.lightbox-close');
+  var lastFocus = null;
+  var currentImg = null;
+  var hintTimer = null;
+
+  function openLightbox(img) {
+    currentImg = img;
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt || '';
+    lbCaption.textContent = img.alt || '';
+    hint.classList.remove('is-visible');
+    lastFocus = img;
+    box.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function closeLightbox() {
+    box.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
+    currentImg = null;
+  }
+
+  function sharePhoto() {
+    if (!currentImg) return;
+    var url = new URL(currentImg.currentSrc || currentImg.src, window.location.href).href;
+    if (navigator.share) {
+      navigator.share({ title: document.title, url: url }).catch(function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        hint.classList.add('is-visible');
+        if (hintTimer) window.clearTimeout(hintTimer);
+        hintTimer = window.setTimeout(function () { hint.classList.remove('is-visible'); }, 2500);
+      }).catch(function () {});
+    }
+  }
+
+  imgs.forEach(function (img) {
+    var decorative = img.getAttribute('aria-hidden') === 'true' || !img.getAttribute('alt');
+    img.setAttribute('data-lightbox', '');
+    if (!decorative) {
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', 'View photo: ' + img.getAttribute('alt'));
+    }
+    img.addEventListener('click', function () { openLightbox(img); });
+    if (!decorative) {
+      img.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(img);
+        }
+      });
+    }
+  });
+
+  box.addEventListener('click', function (e) {
+    if (e.target.closest('[data-lightbox-close]')) closeLightbox();
+  });
+  shareBtn.addEventListener('click', sharePhoto);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !box.hidden) closeLightbox();
+  });
+})();
