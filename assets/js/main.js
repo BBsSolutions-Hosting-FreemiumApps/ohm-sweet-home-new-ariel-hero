@@ -140,35 +140,14 @@
     });
   });
 
-  /* ---------- Benefits: selectiekaarten + uitleg-popup (Team Experiences) ---------- */
-  /* De vijf kaarten werken als toggles (gouden vinkje verschijnt pas bij selectie, aria-pressed).
-     De teller-badge naast de sectietitel selecteert/deselecteert de hele sectie.
-     De kleine i-knop per kaart opent de uitleg-popup. */
+  /* ---------- Benefits: uitleg-popup (Team Experiences) ---------- */
+  /* De vijf kaarten openen de uitleg-popup: klik ergens op de kaart,
+     of gebruik Enter/Space of de kleine i-knop. */
   var benefitCards = Array.prototype.slice.call(document.querySelectorAll('.benefit-card'));
-  var benefitsCounter = document.getElementById('benefitsCounter');
   var benefitModal = document.getElementById('benefitModal');
   var bModalTitle = document.getElementById('benefitModalTitle');
   var bModalText = document.getElementById('benefitModalText');
   var bLastFocus = null;
-
-  function setBenefitSelected(card, selected) {
-    card.classList.toggle('is-selected', selected);
-    card.setAttribute('aria-pressed', String(selected));
-  }
-
-  function updateBenefitsCounter() {
-    if (!benefitsCounter) return;
-    var total = benefitCards.length;
-    var selected = 0;
-    benefitCards.forEach(function (c) {
-      if (c.classList.contains('is-selected')) selected += 1;
-    });
-    var full = total > 0 && selected === total;
-    benefitsCounter.textContent = selected + '/' + total;
-    benefitsCounter.classList.toggle('is-full', full);
-    benefitsCounter.setAttribute('aria-pressed', String(full));
-    benefitsCounter.setAttribute('aria-label', full ? 'Deselect all benefits' : 'Select all benefits');
-  }
 
   function openBenefitModal(card) {
     var title = card.querySelector('h3');
@@ -191,28 +170,16 @@
   benefitCards.forEach(function (card) {
     card.addEventListener('click', function (e) {
       if (e.target.closest('.benefit-info')) return;
-      setBenefitSelected(card, !card.classList.contains('is-selected'));
-      updateBenefitsCounter();
+      openBenefitModal(card);
     });
     card.addEventListener('keydown', function (e) {
       if (e.target !== card) return;
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        setBenefitSelected(card, !card.classList.contains('is-selected'));
-        updateBenefitsCounter();
+        openBenefitModal(card);
       }
     });
   });
-
-  if (benefitsCounter) {
-    benefitsCounter.addEventListener('click', function () {
-      var full = benefitCards.length > 0 && benefitCards.every(function (c) {
-        return c.classList.contains('is-selected');
-      });
-      benefitCards.forEach(function (c) { setBenefitSelected(c, !full); });
-      updateBenefitsCounter();
-    });
-  }
 
   document.querySelectorAll('.benefit-info').forEach(function (btn) {
     btn.addEventListener('click', function (e) {
@@ -232,5 +199,4 @@
     });
   }
 
-  updateBenefitsCounter();
 })();

@@ -392,10 +392,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   border-color: var(--champagne);
   box-shadow: 0 18px 40px -18px rgba(46, 12, 28, 0.55);
 }
-.benefit-card.is-selected {
-  background: var(--bordeaux-soft);
-  border-color: var(--champagne);
-}
 .benefit-card h3 { color: var(--warm-white); }
 .benefit-card:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
 
@@ -415,48 +411,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   background: rgba(180, 157, 107, 0.3);
   color: var(--champagne-light);
 }
-.benefit-card.is-selected .benefit-icon {
-  background: var(--champagne);
-  color: var(--bordeaux);
-}
 
 .benefit-card h3 {
   font-size: 1.06rem;
   margin-bottom: 8px;
-}
-/* Selectievinkje rechtsboven: onzichtbaar op niet-geselecteerde kaarten (zoals voorheen);
-   pas bij selectie verschijnt de gevulde gouden cirkel met vinkje (check-pop) */
-.benefit-check {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  background: var(--champagne);
-  border: 1.5px solid var(--champagne);
-  border-radius: 50%;
-  opacity: 0;
-  transform: scale(0.4);
-  pointer-events: none;
-  transition: opacity .18s ease, transform .25s cubic-bezier(.34, 1.56, .64, 1);
-}
-.benefit-check svg {
-  width: 13px;
-  height: 13px;
-  color: var(--bordeaux);
-}
-.benefit-card.is-selected .benefit-check {
-  opacity: 1;
-  transform: scale(1);
-  animation: check-pop .3s cubic-bezier(.34, 1.56, .64, 1);
-}
-@keyframes check-pop {
-  0% { transform: scale(0.7); }
-  60% { transform: scale(1.15); }
-  100% { transform: scale(1); }
 }
 
 /* i-knop onder in de kaart: opent de uitleg-popup */
@@ -487,7 +445,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   outline: none;
 }
 
-/* Sectiekop met teller-badge als groeps-toggle (0/5 ↔ 5/5) */
+/* Sectiekop Core Benefits */
 .benefits-head {
   display: flex;
   align-items: center;
@@ -496,34 +454,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   margin-bottom: 2.5rem;
 }
 .benefits-head .section-title { margin-bottom: 0; }
-.benefits-counter {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 54px;
-  padding: 7px 14px;
-  border: 1.5px solid var(--champagne);
-  border-radius: 999px;
-  background: var(--champagne-tint);
-  color: var(--bordeaux);
-  font-family: var(--font-body);
-  font-size: 0.88rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-  transition: background .25s ease, color .25s ease, box-shadow .25s ease, transform .15s ease;
-}
-.benefits-counter:hover {
-  background: var(--champagne);
-  color: var(--white);
-  box-shadow: 0 8px 18px -10px rgba(93, 24, 55, 0.45);
-}
-.benefits-counter:active { transform: scale(0.94); }
-.benefits-counter:focus-visible { outline: 2px solid var(--bordeaux); outline-offset: 2px; }
-.benefits-counter.is-full {
-  background: var(--champagne);
-  color: var(--white);
-}
 
 /* ---------- Benefit-popup (modal) ---------- */
 .modal { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 24px; }
