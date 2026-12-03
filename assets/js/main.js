@@ -205,7 +205,9 @@
 /* Alle foto's op de site openen in een lightbox, behalve de logo's en
    de hero op de homepage. Deelknop deelt de foto-URL (navigator.share,
    anders klembord). Decoratieve foto's (aria-hidden) blijven muisklikbaar
-   maar krijgen geen tabstop. */
+   maar krijgen geen tabstop. Met vorige/volgende-knoppen (en pijltjestoetsen)
+   blader je door alle foto's op de pagina; verborgen galerij-foto's
+   (display: none) zijn meegenomen in die volgorde. */
 (function () {
   var imgs = Array.prototype.slice.call(document.querySelectorAll('img')).filter(function (img) {
     if (img.classList.contains('brand-logo')) return false;
@@ -233,6 +235,12 @@
         '<span class="lightbox-hint" role="status">Link copied</span>' +
       '</div>' +
     '</figure>' +
+    '<button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous photo">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+    '</button>' +
+    '<button type="button" class="lightbox-nav lightbox-next" aria-label="Next photo">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+    '</button>' +
     '<button type="button" class="lightbox-close" data-lightbox-close aria-label="Close photo viewer">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
     '</button>';
@@ -243,20 +251,41 @@
   var shareBtn = box.querySelector('.lightbox-share');
   var hint = box.querySelector('.lightbox-hint');
   var closeBtn = box.querySelector('.lightbox-close');
+  var prevBtn = box.querySelector('.lightbox-prev');
+  var nextBtn = box.querySelector('.lightbox-next');
   var lastFocus = null;
   var currentImg = null;
+  var currentIdx = -1;
   var hintTimer = null;
 
+  /* Bij minder dan twee foto's op de pagina geen navigatieknoppen tonen */
+  if (imgs.length < 2) {
+    prevBtn.hidden = true;
+    nextBtn.hidden = true;
+  }
+
+  function showPhoto(i) {
+    var wrapped = (i + imgs.length) % imgs.length;
+    currentImg = imgs[wrapped];
+    currentIdx = wrapped;
+    lbImg.src = currentImg.currentSrc || currentImg.src;
+    lbImg.alt = currentImg.alt || '';
+    lbCaption.textContent = currentImg.alt || '';
+  }
+
   function openLightbox(img) {
-    currentImg = img;
-    lbImg.src = img.currentSrc || img.src;
-    lbImg.alt = img.alt || '';
-    lbCaption.textContent = img.alt || '';
     hint.classList.remove('is-visible');
     lastFocus = img;
     box.hidden = false;
     document.body.style.overflow = 'hidden';
+    showPhoto(imgs.indexOf(img));
     closeBtn.focus();
+  }
+
+  function stepPhoto(dir) {
+    if (!currentImg) return;
+    hint.classList.remove('is-visible');
+    showPhoto(currentIdx + dir);
   }
 
   function closeLightbox() {
@@ -305,7 +334,12 @@
     if (e.target.closest('[data-lightbox-close]')) closeLightbox();
   });
   shareBtn.addEventListener('click', sharePhoto);
+  prevBtn.addEventListener('click', function () { stepPhoto(-1); });
+  nextBtn.addEventListener('click', function () { stepPhoto(1); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !box.hidden) closeLightbox();
+    if (box.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') stepPhoto(-1);
+    else if (e.key === 'ArrowRight') stepPhoto(1);
   });
 })();
