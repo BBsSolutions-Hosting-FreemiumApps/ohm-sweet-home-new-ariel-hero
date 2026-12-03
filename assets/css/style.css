@@ -859,7 +859,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Instagram accent: official brand gradient */
 .contact-icon--instagram {
-  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  background: linear-gradient(45deg, #feda75 0%, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5 100%);
   color: #fff;
 }
 
@@ -871,7 +871,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   gap: 10px;
   padding: 13px 24px;
   border-radius: 999px;
-  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  background: linear-gradient(45deg, #feda75 0%, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5 100%);
   color: var(--white);
   font-weight: 600;
   letter-spacing: 0.02em;
