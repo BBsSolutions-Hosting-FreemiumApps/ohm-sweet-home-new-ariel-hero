@@ -863,28 +863,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: #fff;
 }
 
-/* Instagram call to action */
-.contact-cta { margin: 1.5rem 0 0; }
-.cta-instagram {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px 24px;
-  border-radius: 999px;
-  background: linear-gradient(45deg, #feda75 0%, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5 100%);
-  color: var(--white);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  box-shadow: 0 6px 18px rgba(220, 39, 67, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.cta-instagram:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(220, 39, 67, 0.5);
-  color: var(--white);
-}
-.cta-handle { font-weight: 700; }
 
 .contact-form {
   background: var(--white);
