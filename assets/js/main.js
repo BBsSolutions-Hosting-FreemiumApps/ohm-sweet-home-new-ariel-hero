@@ -226,7 +226,7 @@
   box.innerHTML =
     '<div class="lightbox-backdrop" data-lightbox-close></div>' +
     '<figure class="lightbox-card">' +
-      '<img class="lightbox-img" alt="">' +
+      '<img class="lightbox-img" alt="" draggable="false">' +
       '<figcaption class="lightbox-caption"></figcaption>' +
       '<div class="lightbox-actions">' +
         '<button type="button" class="lightbox-share" aria-label="Share this photo">' +
@@ -330,6 +330,17 @@
     }
   });
 
+  /* Openers zoals het plusje: openen een specifieke (evt. verborgen) foto */
+  Array.prototype.slice.call(document.querySelectorAll('[data-open-photo]')).forEach(function (el) {
+    el.addEventListener('click', function () {
+      var target = document.querySelector(el.getAttribute('data-open-photo'));
+      if (target && imgs.indexOf(target) !== -1) {
+        openLightbox(target);
+        lastFocus = el; /* focus keert terug naar de knop, niet naar de verborgen foto */
+      }
+    });
+  });
+
   box.addEventListener('click', function (e) {
     if (e.target.closest('[data-lightbox-close]')) closeLightbox();
   });
@@ -342,4 +353,67 @@
     else if (e.key === 'ArrowLeft') stepPhoto(-1);
     else if (e.key === 'ArrowRight') stepPhoto(1);
   });
+
+  /* Slepen/vegen in de lightbox: muis, trackpad en vinger naar vorige/volgende */
+  var dragX = null;
+  box.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button')) return;
+    dragX = e.clientX;
+  });
+  box.addEventListener('pointermove', function (e) {
+    if (dragX === null) return;
+    var dx = e.clientX - dragX;
+    if (dx < -64) { dragX = null; stepPhoto(1); }
+    else if (dx > 64) { dragX = null; stepPhoto(-1); }
+  });
+  box.addEventListener('pointerup', function () { dragX = null; });
+  box.addEventListener('pointercancel', function () { dragX = null; });
+  box.addEventListener('pointerleave', function () { dragX = null; });
+
+  /* Trackpad: horizontaal scrollen (deltaX) bladert ook door de foto's */
+  var wheelX = 0;
+  box.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      e.preventDefault();
+      wheelX += e.deltaX;
+      if (wheelX < -120) { wheelX = 0; stepPhoto(1); }
+      else if (wheelX > 120) { wheelX = 0; stepPhoto(-1); }
+    }
+  }, { passive: false });
+})();
+
+/* ---------- Mobiele galerij-carrousel: puntjes-indicator ---------- */
+/* Onder de .events-gallery (alleen zichtbaar op kleine schermen): dots die
+   meelopen met het vegen en klikbaar naar de betreffende foto springen. */
+(function () {
+  var gallery = document.querySelector('.events-gallery');
+  if (!gallery) return;
+  var slides = Array.prototype.slice.call(gallery.querySelectorAll('img:not([hidden])'));
+  if (slides.length < 2) return;
+
+  var dotsWrap = document.createElement('div');
+  dotsWrap.className = 'gallery-dots';
+  slides.forEach(function (slide, i) {
+    var dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'gallery-dot';
+    dot.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+    dot.addEventListener('click', function () {
+      gallery.scrollTo({ left: i * gallery.clientWidth, behavior: 'smooth' });
+    });
+    dotsWrap.appendChild(dot);
+  });
+  gallery.parentNode.appendChild(dotsWrap);
+
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+  function updateDots() {
+    var w = gallery.clientWidth;
+    if (!w) return;
+    var i = Math.min(slides.length - 1, Math.max(0, Math.round(gallery.scrollLeft / w)));
+    dots.forEach(function (d, j) { d.classList.toggle('is-active', j === i); });
+  }
+  gallery.addEventListener('scroll', function () {
+    window.requestAnimationFrame(updateDots);
+  }, { passive: true });
+  updateDots();
 })();

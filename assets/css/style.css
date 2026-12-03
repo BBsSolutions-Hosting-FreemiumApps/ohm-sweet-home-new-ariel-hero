@@ -1154,7 +1154,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .photo-placeholder--tall { aspect-ratio: 16 / 8; }
 
 /* --- Events: fotogalerij (Borgerhoop) --- */
-.events-gallery-wrap { margin: 44px 0 0; }
+.events-gallery-wrap { position: relative; margin: 72px 0 0; }
 .events-gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1171,16 +1171,62 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .events-gallery img:hover { transform: scale(1.03); }
 .events-gallery__hidden { display: none; }
-.events-gallery-caption {
-  margin-top: 18px;
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--sage);
-  letter-spacing: .04em;
+
+/* Plus-knop: opent de extra (op de pagina verborgen) foto in de lightbox */
+.events-gallery-more {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--champagne);
+  color: var(--white);
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform .25s ease, background .25s ease;
 }
+.events-gallery-more:hover { transform: scale(1.08); background: var(--bordeaux); }
+.events-gallery-more:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+.events-gallery-more svg { width: 20px; height: 20px; }
+
+/* Puntjes-indicator onder de mobiele carrousel */
+.gallery-dots { display: none; justify-content: center; gap: 8px; margin-top: 14px; }
+.gallery-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(93, 24, 55, 0.22);
+  cursor: pointer;
+  transition: background .25s ease, transform .25s ease;
+}
+.gallery-dot.is-active { background: var(--champagne); transform: scale(1.2); }
+
+/* Mobiel: echte galerij — één foto per keer, horizontaal vegen tussen foto's */
 @media (max-width: 720px) {
-  .events-gallery { gap: 10px; }
-  .events-gallery img:nth-child(3) { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+  .events-gallery {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .events-gallery::-webkit-scrollbar { display: none; }
+  .events-gallery img {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+  .events-gallery img:hover { transform: none; }
+  .events-gallery-more { right: 12px; bottom: 12px; width: 40px; height: 40px; }
+  .gallery-dots { display: flex; }
 }
 
 /* --- Proza-blokken (benefits, events, private sessions) --- */
@@ -1227,6 +1273,7 @@ img[role="button"][data-lightbox]:hover { filter: brightness(1.06); }
   align-items: center;
   justify-content: center;
   padding: 24px;
+  touch-action: pan-y;
 }
 .lightbox[hidden] { display: none; }
 .lightbox-backdrop {

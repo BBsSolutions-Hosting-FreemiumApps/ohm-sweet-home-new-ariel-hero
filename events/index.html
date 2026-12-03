@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261203-2">
 </head>
 <body>
 
@@ -56,15 +56,17 @@
           <a href="#concerts" class="btn btn-outline btn-lg">Concerts</a>
         </div>
 
-        <!-- Borgerhoop: drie zichtbare foto's; de vierde (brede) foto is alleen via de lightbox-navigatie bereikbaar -->
+        <!-- Borgerhoop: drie zichtbare foto's; de vierde (brede) foto is alleen via het plusje en de lightbox-navigatie bereikbaar -->
         <figure class="page-hero-media reveal events-gallery-wrap">
           <div class="events-gallery">
             <img src="/assets/images/0cabe981-911d-4db5-ac41-dfa2052c447c.jpg" alt="Hero and Ariel with raised arms among gongs, drums and singing bowls, in front of the tree tapestry" width="1200" height="1600">
             <img src="/assets/images/IMG_4543.jpg" alt="Hero and Ariel with gong, guitar and singing bowls in a candlelit living room" width="4284" height="5712">
             <img src="/assets/images/IMG_4887.jpg" alt="Sound journey: guests relaxing on mats while handpan and crystal singing bowls are played" width="1206" height="1431" loading="lazy">
-            <img src="/assets/images/hallo.jpg" class="events-gallery__hidden" hidden alt="Guests gathered on cushions and mats during a sound journey with guitar, singing bowls and didgeridoo" width="5712" height="4284" loading="lazy">
+            <img src="/assets/images/hallo.jpg" id="events-extra-photo" class="events-gallery__hidden" hidden alt="Guests gathered on cushions and mats during a sound journey with guitar, singing bowls and didgeridoo" width="5712" height="4284" loading="lazy">
           </div>
-          <figcaption class="events-gallery-caption">Borgerhoop — Hero &amp; Ariel as musicians</figcaption>
+          <button type="button" class="events-gallery-more" data-open-photo="#events-extra-photo" aria-label="View one more photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
         </figure>
       </div>
     </section>
@@ -179,6 +181,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js?v=20261203-2" defer></script>
 </body>
 </html>
