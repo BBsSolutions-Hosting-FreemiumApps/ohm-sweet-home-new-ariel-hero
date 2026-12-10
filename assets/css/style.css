@@ -965,6 +965,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
+  /* Drie actieblokken (Team Experiences / Events / Private Sessions) verbergen onder 1024 px */
+  .home-actions { display: none; }
   .hero-grid { gap: 44px; }
   .benefits-grid { grid-template-columns: repeat(3, 1fr); }
   .exp-figure-small { width: 250px; }
