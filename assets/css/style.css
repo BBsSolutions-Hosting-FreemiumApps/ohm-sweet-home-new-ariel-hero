@@ -650,6 +650,22 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .journey-quote strong { color: var(--bordeaux); font-weight: 600; }
 
+/* Quote in de hero (team-pagina): direct onder de foto in de rechterkolom (desktop) */
+.journey-quote--hero {
+  margin: 28px 0 0;
+  max-width: none;
+  padding: 30px 30px 28px 52px;
+}
+.journey-quote--hero::before {
+  font-size: 4.2rem;
+  top: -4px;
+  left: 14px;
+}
+.journey-quote--hero p {
+  font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+  line-height: 1.6;
+}
+
 .exp-text {
   max-width: 980px;
   margin: 0 auto 40px;
@@ -1015,6 +1031,7 @@ ul { margin: 0; padding: 0; list-style: none; }
     bottom: auto; right: auto;
   }
   .journey-quote { margin-top: 64px; padding: 34px 28px 30px 56px; }
+  .journey-quote--hero { margin-top: 28px; padding: 24px 24px 22px 48px; }
   .exp-text { column-count: 1; }
   .mini-contact { grid-template-columns: 1fr; gap: 24px; padding: 32px 28px; }
 
