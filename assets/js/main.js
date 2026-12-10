@@ -169,7 +169,7 @@
 
   benefitCards.forEach(function (card) {
     card.addEventListener('click', function (e) {
-      if (e.target.closest('.benefit-info')) return;
+      if (e.target.closest('.benefit-info, .benefit-photo')) return;
       openBenefitModal(card);
     });
     card.addEventListener('keydown', function (e) {
@@ -211,9 +211,6 @@
 (function () {
   var imgs = Array.prototype.slice.call(document.querySelectorAll('img')).filter(function (img) {
     if (img.classList.contains('brand-logo')) return false;
-    /* Kleine foto onder elke benefit-kaart overslaan: tikken opent via
-       data-open-photo de grote foto, zodat de slideshow geen dubbele foto's bevat */
-    if (img.closest('.benefit-photo')) return false;
     /* Homepage-hero overslaan */
     if (img.closest('.hero-banner-media')) return false;
     return true;
@@ -389,10 +386,9 @@
 /* ---------- Mobiele galerij-carrousels: puntjes-indicator ---------- */
 /* Onder de swipe-galerij (.events-gallery, alleen zichtbaar op kleine
    schermen): dots die meelopen met het vegen en klikbaar naar de betreffende
-   foto springen. De team-galerij is op mobiel geen carrousel meer (foto onder
-   elke kaart), dus de dots daar blijven verborgen via CSS. */
+   foto springen. */
 (function () {
-  Array.prototype.slice.call(document.querySelectorAll('.events-gallery, .impressions-gallery')).forEach(function (gallery) {
+  Array.prototype.slice.call(document.querySelectorAll('.events-gallery')).forEach(function (gallery) {
     var slides = Array.prototype.slice.call(gallery.querySelectorAll('img:not([hidden])'));
     if (slides.length < 2) return;
 

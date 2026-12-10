@@ -947,7 +947,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 1024px) {
   .hero-grid { gap: 44px; }
   .benefits-grid { grid-template-columns: repeat(3, 1fr); }
-  .impressions-gallery { grid-template-columns: repeat(3, 1fr); }
   .exp-figure-small { width: 250px; }
 }
 
@@ -1006,7 +1005,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-ripples { width: 420px; right: -180px; opacity: .4; }
 
   .benefits-grid { grid-template-columns: repeat(2, 1fr); }
-  .impressions-gallery { grid-template-columns: repeat(2, 1fr); }
 
   .exp-media { padding-right: 0; }
   .exp-figure-main { width: 100%; }
@@ -1236,45 +1234,21 @@ ul { margin: 0; padding: 0; list-style: none; }
   .gallery-dots { display: flex; }
 }
 
-/* --- Team-pagina: impressie-galerij (onder Core Benefits) --- */
-.impressions-gallery {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 20px;
-  margin-top: 18px;
-}
-.impressions-gallery img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-  border: 4px solid var(--white);
-  box-shadow: var(--shadow-card);
-  transition: transform .35s ease;
-}
-.impressions-gallery img:hover { transform: scale(1.03); }
-
-/* Dots van de team-galerij: niet meer nodig (op mobiel staat een foto onder elke kaart) */
-.impressions-gallery + .gallery-dots { display: none; }
-
-/* Mobiel (<=520px): kleine tikbare foto onder elke benefit-kaart; opent de lightbox-slideshow */
+/* --- Team-pagina: foto binnen elke benefit-kaart; klik/tik opent de lightbox --- */
 .benefit-photo {
-  display: none;
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.benefit-photo img {
   display: block;
   width: 100%;
+  margin-top: 14px;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: var(--radius-sm);
   border: 4px solid var(--white);
   box-shadow: var(--shadow-card);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .35s ease;
 }
+.benefit-photo:hover { transform: scale(1.02); }
 .benefit-photo:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
 .benefit-photo-hint {
   display: none;
@@ -1334,10 +1308,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .videos-grid { grid-template-columns: 1fr; gap: 20px; }
 }
 
-/* Mobiel: geen carrousel meer, maar een kleine foto onder elke kaart */
+/* Mobiel: alleen dan de hint onder de vijfde kaart tonen */
 @media (max-width: 520px) {
-  .impressions-gallery { display: none; }
-  .benefit-photo { display: block; margin-top: 14px; }
   .benefit-photo-hint { display: block; }
 }
 
