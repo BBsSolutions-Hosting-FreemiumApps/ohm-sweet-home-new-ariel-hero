@@ -597,14 +597,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 .exp-figure-main {
   margin: 0;
   width: calc(100% - 120px);
-  aspect-ratio: 1206 / 1471;
+  /* Plafond weggekapt: uitsnede toont de onderste ~69% van 1206x1471 (muzikanten en liggende gasten blijven volledig in beeld) */
+  aspect-ratio: 1206 / 1015;
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow-soft);
   border: 6px solid var(--warm-white);
 }
-/* Volledige teamfoto in beeld: plafond én vloer met de liggende mensen (1206x1471) */
-.exp-figure-main img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+/* Teamfoto: onderkant vast, plafond bovenin weggeknipt */
+.exp-figure-main img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; }
 .exp-figure-small {
   position: absolute;
   right: 0;
