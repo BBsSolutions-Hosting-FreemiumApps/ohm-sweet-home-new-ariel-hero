@@ -964,8 +964,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
-  /* Drie actieblokken (Team Experiences / Events / Private Sessions) verbergen onder 1024 px */
-  .home-actions { display: none; }
   .hero-grid { gap: 44px; }
   .benefits-grid { grid-template-columns: repeat(3, 1fr); }
   .exp-figure-small { width: 250px; }
@@ -1543,4 +1541,9 @@ img[role="button"][data-lightbox]:hover { filter: brightness(1.06); }
 .why-card p { color: var(--anthracite); font-size: 0.95rem; line-height: 1.65; }
 @media (max-width: 900px) {
   .why-cards { grid-template-columns: 1fr; max-width: 460px; }
+}
+
+/* --- Drie actieblokken: verborgen op mobiel en kleine schermen, zichtbaar vanaf 11-13 inch tablets (vanaf 801 px) --- */
+@media (max-width: 800px) {
+  .home-actions { display: none; }
 }
