@@ -1135,6 +1135,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   padding: 36px 28px 30px;
   text-align: center;
 }
+.action-card { display: flex; flex-direction: column; align-items: center; }
+.action-card p { margin-bottom: 24px; }
+.action-card .btn { margin-top: auto; }
 .action-card h3 {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.45rem;
@@ -1499,4 +1502,43 @@ img[role="button"][data-lightbox]:hover { filter: brightness(1.06); }
   .lightbox-nav { width: 40px; height: 40px; }
   .lightbox-prev { left: 10px; }
   .lightbox-next { right: 10px; }
+}
+
+/* ============ WHY SOUND JOURNEY FOR YOUR TEAM? ============ */
+.why-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 56px auto 0;
+  max-width: 1080px;
+}
+.why-card {
+  background: var(--warm-white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+.why-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: var(--champagne-tint);
+  color: var(--sage);
+}
+.why-icon svg { width: 28px; height: 28px; }
+.why-card h3 {
+  font-family: var(--font-head);
+  font-size: 1.35rem;
+  color: var(--bordeaux);
+  margin-bottom: 12px;
+}
+.why-card p { color: var(--anthracite); font-size: 0.95rem; line-height: 1.65; }
+@media (max-width: 900px) {
+  .why-cards { grid-template-columns: 1fr; max-width: 460px; }
 }
