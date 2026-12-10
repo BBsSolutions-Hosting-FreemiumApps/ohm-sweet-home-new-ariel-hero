@@ -382,38 +382,61 @@
   }, { passive: false });
 })();
 
-/* ---------- Mobiele galerij-carrousel: puntjes-indicator ---------- */
-/* Onder de .events-gallery (alleen zichtbaar op kleine schermen): dots die
-   meelopen met het vegen en klikbaar naar de betreffende foto springen. */
+/* ---------- Mobiele galerij-carrousels: puntjes-indicator ---------- */
+/* Onder elke swipe-galerij (.events-gallery en .impressions-gallery, alleen
+   zichtbaar op kleine schermen): dots die meelopen met het vegen en klikbaar
+   naar de betreffende foto springen. */
 (function () {
-  var gallery = document.querySelector('.events-gallery');
-  if (!gallery) return;
-  var slides = Array.prototype.slice.call(gallery.querySelectorAll('img:not([hidden])'));
-  if (slides.length < 2) return;
+  Array.prototype.slice.call(document.querySelectorAll('.events-gallery, .impressions-gallery')).forEach(function (gallery) {
+    var slides = Array.prototype.slice.call(gallery.querySelectorAll('img:not([hidden])'));
+    if (slides.length < 2) return;
 
-  var dotsWrap = document.createElement('div');
-  dotsWrap.className = 'gallery-dots';
-  slides.forEach(function (slide, i) {
-    var dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'gallery-dot';
-    dot.setAttribute('aria-label', 'Go to photo ' + (i + 1));
-    dot.addEventListener('click', function () {
-      gallery.scrollTo({ left: i * gallery.clientWidth, behavior: 'smooth' });
+    var dotsWrap = document.createElement('div');
+    dotsWrap.className = 'gallery-dots';
+    slides.forEach(function (slide, i) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'gallery-dot';
+      dot.setAttribute('aria-label', 'Go to photo ' + (i + 1));
+      dot.addEventListener('click', function () {
+        gallery.scrollTo({ left: i * gallery.clientWidth, behavior: 'smooth' });
+      });
+      dotsWrap.appendChild(dot);
     });
-    dotsWrap.appendChild(dot);
-  });
-  gallery.parentNode.appendChild(dotsWrap);
+    gallery.parentNode.appendChild(dotsWrap);
 
-  var dots = Array.prototype.slice.call(dotsWrap.children);
-  function updateDots() {
-    var w = gallery.clientWidth;
-    if (!w) return;
-    var i = Math.min(slides.length - 1, Math.max(0, Math.round(gallery.scrollLeft / w)));
-    dots.forEach(function (d, j) { d.classList.toggle('is-active', j === i); });
-  }
-  gallery.addEventListener('scroll', function () {
-    window.requestAnimationFrame(updateDots);
-  }, { passive: true });
-  updateDots();
+    var dots = Array.prototype.slice.call(dotsWrap.children);
+    function updateDots() {
+      var w = gallery.clientWidth;
+      if (!w) return;
+      var i = Math.min(slides.length - 1, Math.max(0, Math.round(gallery.scrollLeft / w)));
+      dots.forEach(function (d, j) { d.classList.toggle('is-active', j === i); });
+    }
+    gallery.addEventListener('scroll', function () {
+      window.requestAnimationFrame(updateDots);
+    }, { passive: true });
+    updateDots();
+  });
+})();
+
+/* ---------- Video's: pas afspeelbaar als het bestand bestaat ---------- */
+/* Videokaarten tonen eerst een poster met 'Video coming soon'. Zodra het
+   mp4-bestand op zijn plek staat, verschijnen de controls vanzelf. */
+(function () {
+  Array.prototype.slice.call(document.querySelectorAll('video[data-video-check]')).forEach(function (video) {
+    var source = video.querySelector('source');
+    var src = source ? source.getAttribute('src') : video.getAttribute('src');
+    var card = video.closest('.video-card');
+    if (!src || !card) return;
+    fetch(src, { method: 'HEAD' }).then(function (res) {
+      if (res.ok) {
+        video.controls = true;
+        card.classList.remove('is-pending');
+      } else {
+        card.classList.add('is-pending');
+      }
+    }).catch(function () {
+      card.classList.add('is-pending');
+    });
+  });
 })();
