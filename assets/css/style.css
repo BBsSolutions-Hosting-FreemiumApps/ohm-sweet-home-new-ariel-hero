@@ -597,8 +597,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .exp-figure-main {
   margin: 0;
   width: calc(100% - 120px);
-  /* Plafond weggekapt: uitsnede toont de onderste ~69% van 1206x1471 (muzikanten en liggende gasten blijven volledig in beeld) */
-  aspect-ratio: 1206 / 1015;
+  /* Uitsnede start ter hoogte van de bovenrand van de levensboom: geen plafond en geen kale muur meer boven de boom (~62% van 1206x1471) */
+  aspect-ratio: 1206 / 912;
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow-soft);
