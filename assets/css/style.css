@@ -1254,8 +1254,36 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .impressions-gallery img:hover { transform: scale(1.03); }
 
-/* Dots van de team-galerij alleen tonen als de carrousel actief is (<=520px) */
+/* Dots van de team-galerij: niet meer nodig (op mobiel staat een foto onder elke kaart) */
 .impressions-gallery + .gallery-dots { display: none; }
+
+/* Mobiel (<=520px): kleine tikbare foto onder elke benefit-kaart; opent de lightbox-slideshow */
+.benefit-photo {
+  display: none;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.benefit-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 4px solid var(--white);
+  box-shadow: var(--shadow-card);
+}
+.benefit-photo:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
+.benefit-photo-hint {
+  display: none;
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: .85rem;
+  letter-spacing: .06em;
+  color: var(--champagne);
+}
 
 /* --- Team-pagina: twee korte filmpjes (niet over volle breedte) --- */
 .videos-grid {
@@ -1306,24 +1334,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   .videos-grid { grid-template-columns: 1fr; gap: 20px; }
 }
 
-/* Mobiel: impressie-galerij als swipe-carrousel, gelijk aan de kaarten (1 kolom) */
+/* Mobiel: geen carrousel meer, maar een kleine foto onder elke kaart */
 @media (max-width: 520px) {
-  .impressions-gallery {
-    display: flex;
-    gap: 0;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .impressions-gallery::-webkit-scrollbar { display: none; }
-  .impressions-gallery img {
-    flex: 0 0 100%;
-    scroll-snap-align: center;
-    scroll-snap-stop: always;
-  }
-  .impressions-gallery img:hover { transform: none; }
-  .impressions-gallery + .gallery-dots { display: flex; }
+  .impressions-gallery { display: none; }
+  .benefit-photo { display: block; margin-top: 14px; }
+  .benefit-photo-hint { display: block; }
 }
 
 /* --- Proza-blokken (benefits, events, private sessions) --- */

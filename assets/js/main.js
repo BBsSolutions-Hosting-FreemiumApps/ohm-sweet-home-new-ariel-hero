@@ -211,6 +211,9 @@
 (function () {
   var imgs = Array.prototype.slice.call(document.querySelectorAll('img')).filter(function (img) {
     if (img.classList.contains('brand-logo')) return false;
+    /* Kleine foto onder elke benefit-kaart overslaan: tikken opent via
+       data-open-photo de grote foto, zodat de slideshow geen dubbele foto's bevat */
+    if (img.closest('.benefit-photo')) return false;
     /* Homepage-hero overslaan */
     if (img.closest('.hero-banner-media')) return false;
     return true;
@@ -332,7 +335,8 @@
 
   /* Openers zoals het plusje: openen een specifieke (evt. verborgen) foto */
   Array.prototype.slice.call(document.querySelectorAll('[data-open-photo]')).forEach(function (el) {
-    el.addEventListener('click', function () {
+    el.addEventListener('click', function (e) {
+      e.stopPropagation(); /* voorkom dat de benefit-kaart eronder ook de popup opent */
       var target = document.querySelector(el.getAttribute('data-open-photo'));
       if (target && imgs.indexOf(target) !== -1) {
         openLightbox(target);
@@ -383,9 +387,10 @@
 })();
 
 /* ---------- Mobiele galerij-carrousels: puntjes-indicator ---------- */
-/* Onder elke swipe-galerij (.events-gallery en .impressions-gallery, alleen
-   zichtbaar op kleine schermen): dots die meelopen met het vegen en klikbaar
-   naar de betreffende foto springen. */
+/* Onder de swipe-galerij (.events-gallery, alleen zichtbaar op kleine
+   schermen): dots die meelopen met het vegen en klikbaar naar de betreffende
+   foto springen. De team-galerij is op mobiel geen carrousel meer (foto onder
+   elke kaart), dus de dots daar blijven verborgen via CSS. */
 (function () {
   Array.prototype.slice.call(document.querySelectorAll('.events-gallery, .impressions-gallery')).forEach(function (gallery) {
     var slides = Array.prototype.slice.call(gallery.querySelectorAll('img:not([hidden])'));
