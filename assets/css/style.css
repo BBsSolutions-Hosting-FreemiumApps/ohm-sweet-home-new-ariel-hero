@@ -384,6 +384,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .benefit-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   background: var(--bordeaux);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius);
@@ -1259,7 +1262,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .benefit-photo {
   display: block;
   width: 100%;
-  margin-top: 14px;
+  margin-top: auto; /* pinned onderaan de kaart: alle foto's op gelijke hoogte, ongeacht titellengte */
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: var(--radius-sm);
