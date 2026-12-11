@@ -313,7 +313,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   gap: 64px;
-  align-items: center;
+  align-items: start;
+  min-height: 90vh;
 }
 
 .hero-copy h1 {
@@ -365,154 +366,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Team-hero: foto lichter — hogere helderheid, zachter contrast, minder diepe schaduwen */
 .hero-photo-lift {
   filter: brightness(1.13) contrast(0.9) saturate(1.04);
-}
-
-
-/* ---------- Core benefits ---------- */
-.benefits {
-  background: var(--white);
-  padding: 72px 0 84px;
-  border-top: 1px solid var(--line);
-}
-
-.benefits-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 20px;
-}
-
-.benefit-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: var(--bordeaux);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius);
-  padding: 28px 22px;
-  text-align: center;
-  cursor: pointer;
-  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease, background .35s ease;
-}
-.benefit-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--champagne);
-  box-shadow: 0 18px 40px -18px rgba(46, 12, 28, 0.55);
-}
-.benefit-card h3 { color: var(--warm-white); }
-.benefit-card:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
-
-.benefit-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 62px; height: 62px;
-  margin-bottom: 16px;
-  border-radius: 50%;
-  background: rgba(180, 157, 107, 0.16);
-  color: var(--champagne-light);
-  transition: color .35s ease, background .35s ease;
-}
-.benefit-icon svg { width: 30px; height: 30px; }
-.benefit-card:hover .benefit-icon {
-  background: rgba(180, 157, 107, 0.3);
-  color: var(--champagne-light);
-}
-
-.benefit-card h3 {
-  font-size: 1.06rem;
-  margin-bottom: 8px;
-}
-
-/* i-knop onder in de kaart: opent de uitleg-popup */
-.benefit-info {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  margin-top: 12px;
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--champagne-light);
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1;
-  cursor: pointer;
-  transition: background .25s ease, color .25s ease, border-color .25s ease;
-}
-.benefit-info:hover,
-.benefit-info:focus-visible {
-  background: var(--champagne);
-  border-color: var(--champagne);
-  color: var(--bordeaux);
-  outline: none;
-}
-
-/* Sectiekop Core Benefits */
-.benefits-head {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 2.5rem;
-}
-.benefits-head .section-title { margin-bottom: 0; }
-
-/* ---------- Benefit-popup (modal) ---------- */
-.modal { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 24px; }
-.modal[hidden] { display: none; }
-.modal-backdrop { position: absolute; inset: 0; background: rgba(45, 16, 30, 0.55); backdrop-filter: blur(3px); }
-.modal-card {
-  position: relative;
-  width: 100%;
-  max-width: 440px;
-  background: var(--warm-white);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--bordeaux);
-  border-radius: var(--radius);
-  padding: 42px 32px 34px;
-  box-shadow: var(--shadow-card);
-  text-align: center;
-  animation: modalIn .32s ease;
-}
-.modal-card h3 {
-  font-family: var(--font-head);
-  font-size: 1.35rem;
-  color: var(--bordeaux);
-  margin: 0 0 12px;
-}
-.modal-card p {
-  font-size: 0.96rem;
-  line-height: 1.65;
-  color: var(--anthracite);
-  margin: 0;
-}
-.modal-close {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border: none;
-  background: transparent;
-  border-radius: 50%;
-  color: var(--sage);
-  cursor: pointer;
-  transition: background .25s ease, color .25s ease;
-}
-.modal-close:hover,
-.modal-close:focus-visible { background: var(--bordeaux); color: var(--champagne-light); }
-.modal-close svg { width: 18px; height: 18px; }
-@keyframes modalIn {
-  from { opacity: 0; transform: translateY(14px) scale(0.97); }
-  to { opacity: 1; transform: none; }
 }
 
 /* ---------- About ---------- */
@@ -898,23 +751,24 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: var(--bordeaux);
-  color: rgba(247, 245, 240, 0.85);
-  padding: 48px 0 36px;
+  background: var(--white);
+  color: var(--anthracite);
+  border-top: 1px solid var(--line);
+  padding: 32px 0 24px;
 }
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: 20px;
 }
-/* Footer is bordeaux: wit logo op een strakke witte chip (JPG heeft geen transparantie) */
+/* Footer is wit, zelfde stijl als de header: logo (bordeaux/champagne JPG) staat direct op het wit */
 .footer-brand {
-  background: var(--white);
-  padding: 8px 18px;
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-card);
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 .footer-brand .brand-logo { height: 46px; }
 .footer-links {
@@ -923,20 +777,22 @@ ul { margin: 0; padding: 0; list-style: none; }
   gap: 26px;
 }
 .footer-links a {
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   letter-spacing: 0.05em;
-  color: rgba(247, 245, 240, 0.85);
+  color: var(--anthracite);
   transition: color .25s ease;
 }
-.footer-links a:hover { color: var(--champagne-light); }
+.footer-links a:hover {
+  color: var(--bordeaux);
+}
 .copyright {
   width: 100%;
-  margin: 26px 0 0;
-  padding-top: 22px;
-  border-top: 1px solid rgba(247, 245, 240, 0.18);
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
   font-size: 0.82rem;
   letter-spacing: 0.04em;
-  color: rgba(247, 245, 240, 0.6);
+  color: rgba(52, 52, 52, 0.55);
   text-align: center;
 }
 
@@ -950,10 +806,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   opacity: 1;
   transform: translateY(0);
 }
-.benefits-grid .reveal:nth-child(2) { transition-delay: .08s; }
-.benefits-grid .reveal:nth-child(3) { transition-delay: .16s; }
-.benefits-grid .reveal:nth-child(4) { transition-delay: .24s; }
-.benefits-grid .reveal:nth-child(5) { transition-delay: .32s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -965,7 +817,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .hero-grid { gap: 44px; }
-  .benefits-grid { grid-template-columns: repeat(3, 1fr); }
   .exp-figure-small { width: 250px; }
 }
 
@@ -1021,7 +872,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-figure { aspect-ratio: 4 / 3.4; }
   .hero-ripples { width: 420px; right: -180px; opacity: .4; }
 
-  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
 
   .exp-media { padding-right: 0; }
   .exp-figure-main { width: 100%; }
@@ -1056,7 +906,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 @media (max-width: 520px) {
-  .benefits-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; gap: 0; }
   .hero-actions .btn { width: 100%; }
   .profile { gap: 16px; padding: 18px 20px; }
@@ -1120,32 +969,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .intro-text p { font-size: 1.05rem; line-height: 1.75; }
 .intro-text p:last-child { margin-bottom: 0; }
 
-/* --- Drie keuzekaarten: Team Experiences / Events / Private Sessions --- */
-.home-actions {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin: 56px auto 0;
-  max-width: 1080px;
-}
-.action-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 36px 28px 30px;
-  text-align: center;
-}
-.action-card { display: flex; flex-direction: column; align-items: center; }
-.action-card p { margin-bottom: 24px; }
-.action-card .btn { margin-top: auto; }
-.action-card h3 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.45rem;
-  color: var(--bordeaux);
-  margin: 0 0 12px;
-}
-.action-card p { font-size: 0.95rem; color: rgba(52, 52, 52, 0.75); margin-bottom: 24px; }
-.action-card .btn { width: 100%; }
 
 /* --- About Us: namen boven de foto + brede foto's --- */
 .about-names {
@@ -1255,31 +1078,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .gallery-dots { display: flex; }
 }
 
-/* --- Team-pagina: foto binnen elke benefit-kaart; klik/tik opent de lightbox --- */
-.benefit-photo {
-  display: block;
-  width: 100%;
-  margin-top: auto; /* pinned onderaan de kaart: alle foto's op gelijke hoogte, ongeacht titellengte */
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: var(--radius-sm);
-  border: 4px solid var(--white);
-  box-shadow: var(--shadow-card);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform .35s ease;
-}
-.benefit-photo:hover { transform: scale(1.02); }
-.benefit-photo:focus-visible { outline: 2px solid var(--champagne); outline-offset: 3px; }
-.benefit-photo-hint {
-  display: none;
-  margin: 18px 0 0;
-  text-align: center;
-  font-size: .85rem;
-  letter-spacing: .06em;
-  color: var(--champagne);
-}
-
 /* --- Team-pagina: twee korte filmpjes (niet over volle breedte) --- */
 .videos-grid {
   display: grid;
@@ -1329,12 +1127,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .videos-grid { grid-template-columns: 1fr; gap: 20px; }
 }
 
-/* Mobiel: alleen dan de hint onder de vijfde kaart tonen */
-@media (max-width: 520px) {
-  .benefit-photo-hint { display: block; }
-}
-
-/* --- Proza-blokken (benefits, events, private sessions) --- */
+/* --- Proza-blokken (events, private sessions) --- */
 .prose { max-width: 780px; margin: 0 auto; }
 .prose p { line-height: 1.8; }
 .prose .note { font-size: 0.92rem; font-style: italic; color: rgba(52, 52, 52, 0.65); }
@@ -1355,7 +1148,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* --- Responsive aanvullingen --- */
 @media (max-width: 900px) {
-  .home-actions { grid-template-columns: 1fr; max-width: 460px; }
   .photo-placeholder--wide { aspect-ratio: 16 / 9; }
   .photo-placeholder--tall { aspect-ratio: 16 / 10; }
   .hero-banner-logo img { height: 46px; }
@@ -1406,16 +1198,6 @@ img[role="button"][data-lightbox]:hover { filter: brightness(1.06); }
   border-radius: var(--radius);
   box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.65);
 }
-.lightbox-caption {
-  margin-top: 12px;
-  max-width: 720px;
-  font-size: 0.9rem;
-  letter-spacing: 0.03em;
-  line-height: 1.5;
-  color: rgba(247, 245, 240, 0.9);
-  text-align: center;
-}
-.lightbox-caption:empty { display: none; }
 .lightbox-actions {
   display: flex;
   align-items: center;
@@ -1543,7 +1325,37 @@ img[role="button"][data-lightbox]:hover { filter: brightness(1.06); }
   .why-cards { grid-template-columns: 1fr; max-width: 460px; }
 }
 
-/* --- Drie actieblokken: verborgen op mobiel en kleine schermen, zichtbaar vanaf 11-13 inch tablets (vanaf 801 px) --- */
-@media (max-width: 800px) {
-  .home-actions { display: none; }
+
+/* --- Pijl-naar-boven: alleen op mobiel (tot 1024 px, gelijk aan de navigatie);
+     verschijnt pas na circa 400 px scrollen (main.js wisselt .is-visible) --- */
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bordeaux);
+  color: var(--champagne-light);
+  cursor: pointer;
+  box-shadow: 0 10px 24px -12px rgba(93, 24, 55, 0.55);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .3s ease, transform .3s ease, background-color .3s ease;
+}
+.to-top:hover,
+.to-top:focus-visible { background: var(--bordeaux-soft); }
+.to-top:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; }
+.to-top svg { display: block; }
+@media (max-width: 1024px) {
+  .to-top { display: flex; pointer-events: none; }
+  .to-top.is-visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .to-top { transition: none; }
 }

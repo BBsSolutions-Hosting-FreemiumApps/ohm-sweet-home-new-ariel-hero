@@ -140,65 +140,6 @@
     });
   });
 
-  /* ---------- Benefits: uitleg-popup (Team Experiences) ---------- */
-  /* De vijf kaarten openen de uitleg-popup: klik ergens op de kaart,
-     of gebruik Enter/Space of de kleine i-knop. */
-  var benefitCards = Array.prototype.slice.call(document.querySelectorAll('.benefit-card'));
-  var benefitModal = document.getElementById('benefitModal');
-  var bModalTitle = document.getElementById('benefitModalTitle');
-  var bModalText = document.getElementById('benefitModalText');
-  var bLastFocus = null;
-
-  function openBenefitModal(card) {
-    var title = card.querySelector('h3');
-    var text = card.querySelector('.benefit-text');
-    if (title && bModalTitle) bModalTitle.textContent = title.innerText;
-    if (text && bModalText) bModalText.textContent = text.textContent;
-    bLastFocus = card;
-    if (benefitModal) benefitModal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    var closeBtn = benefitModal ? benefitModal.querySelector('.modal-close') : null;
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closeBenefitModal() {
-    if (benefitModal) benefitModal.hidden = true;
-    document.body.style.overflow = '';
-    if (bLastFocus && document.contains(bLastFocus)) bLastFocus.focus();
-  }
-
-  benefitCards.forEach(function (card) {
-    card.addEventListener('click', function (e) {
-      if (e.target.closest('.benefit-info, .benefit-photo')) return;
-      openBenefitModal(card);
-    });
-    card.addEventListener('keydown', function (e) {
-      if (e.target !== card) return;
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openBenefitModal(card);
-      }
-    });
-  });
-
-  document.querySelectorAll('.benefit-info').forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var card = btn.closest('.benefit-card');
-      if (card) openBenefitModal(card);
-    });
-  });
-
-  if (benefitModal) {
-    benefitModal.addEventListener('click', function (e) {
-      if (e.target.closest('[data-benefit-close]')) closeBenefitModal();
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !benefitModal.hidden) closeBenefitModal();
-    });
-  }
-
 })();
 
 /* ---------- Lightbox: foto's groter bekijken en delen ---------- */
@@ -227,7 +168,6 @@
     '<div class="lightbox-backdrop" data-lightbox-close></div>' +
     '<figure class="lightbox-card">' +
       '<img class="lightbox-img" alt="" draggable="false">' +
-      '<figcaption class="lightbox-caption"></figcaption>' +
       '<div class="lightbox-actions">' +
         '<button type="button" class="lightbox-share" aria-label="Share this photo">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share' +
@@ -247,7 +187,6 @@
   document.body.appendChild(box);
 
   var lbImg = box.querySelector('.lightbox-img');
-  var lbCaption = box.querySelector('.lightbox-caption');
   var shareBtn = box.querySelector('.lightbox-share');
   var hint = box.querySelector('.lightbox-hint');
   var closeBtn = box.querySelector('.lightbox-close');
@@ -270,7 +209,6 @@
     currentIdx = wrapped;
     lbImg.src = currentImg.currentSrc || currentImg.src;
     lbImg.alt = currentImg.alt || '';
-    lbCaption.textContent = currentImg.alt || '';
   }
 
   function openLightbox(img) {
@@ -333,7 +271,7 @@
   /* Openers zoals het plusje: openen een specifieke (evt. verborgen) foto */
   Array.prototype.slice.call(document.querySelectorAll('[data-open-photo]')).forEach(function (el) {
     el.addEventListener('click', function (e) {
-      e.stopPropagation(); /* voorkom dat de benefit-kaart eronder ook de popup opent */
+      e.stopPropagation();
       var target = document.querySelector(el.getAttribute('data-open-photo'));
       if (target && imgs.indexOf(target) !== -1) {
         openLightbox(target);
@@ -440,4 +378,35 @@
       card.classList.add('is-pending');
     });
   });
+})();
+
+
+/* ---------- Logo en pijl-naar-boven: zacht naar de bovenkant scrollen ---------- */
+/* Het logo in de header en de footer (a.brand[href="#top"]) scrolt naar
+   de bovenkant van de huidige pagina; een openstaand mobiel menu sluit
+   eerst netjes. De pijl-naar-boven (alleen mobiel, tot 1024 px) verschijnt
+   na circa 400 px scrollen en scrollt eveneens zacht terug naar boven. */
+(function () {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var navToggle = document.getElementById('navToggle');
+  var toTop = document.getElementById('toTop');
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('a.brand[href="#top"]')).forEach(function (brand) {
+    brand.addEventListener('click', function () {
+      if (navToggle && navToggle.getAttribute('aria-expanded') === 'true') {
+        navToggle.click();
+      }
+    });
+  });
+
+  if (toTop) {
+    toTop.addEventListener('click', scrollToTop);
+    window.addEventListener('scroll', function () {
+      toTop.classList.toggle('is-visible', window.scrollY > 400);
+    }, { passive: true });
+  }
 })();
